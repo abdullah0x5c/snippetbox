@@ -1,7 +1,6 @@
 package main
 
 import (
-	"log"
 	"net/http"
 	"strconv"
 )
@@ -20,23 +19,15 @@ func snippetView(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Write([]byte("Show Snippet " + id + " Here.\n"))
+
 }
 
 func snippetCreate(w http.ResponseWriter, r *http.Request) {
 	w.Write([]byte("Create Snippet Here.\n"))
 }
 
-func main() {
-
-	mux := http.NewServeMux()
-
-	mux.HandleFunc("/", home)
-	mux.HandleFunc("/snippet/view/{id}", snippetView)
-	mux.HandleFunc("/snippet/create", snippetCreate)
-
-	log.Print("Server on port 6969")
-
-	err := http.ListenAndServe(":6969", mux)
-	log.Fatal(err)
-
+func snippetCreatePost(w http.ResponseWriter, r *http.Request) {
+	w.Header()["X-XSS-Protection"] = []string{"1; mode=block;"}
+	w.WriteHeader(http.StatusCreated)
+	w.Write([]byte("Save a new snipet"))
 }

@@ -1,0 +1,3 @@
+# Air live reload config and tmp directory
+.air.toml
+tmp/
